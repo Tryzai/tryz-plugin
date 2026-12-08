@@ -1,8 +1,8 @@
 {
   "name": "tryz",
   "displayName": "Tryz",
-  "version": "0.3.0",
-  "description": "Your personal Playbook for every AI agent: your agent reads your rules before it acts and checks purchases, bookings and messages with you first.",
+  "version": "0.3.1",
+  "description": "Your personal Playbook for every AI agent: your agent reads your rules before it acts and checks purchases, bookings and messages with you first. Action checks and suggestions are judged by another AI model (Claude, run by Anthropic).",
   "author": {
     "name": "Tryz",
     "email": "tryzai.support@gmail.com",
