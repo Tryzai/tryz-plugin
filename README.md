@@ -4,6 +4,15 @@ Tryz is your personal Playbook for every AI agent: the rules, preferences and in
 
 It connects Claude to the Tryz connector at `https://tryz.ai/mcp`: your Playbook, your Tryz skills, and cards that show what your agent read and what it asks you to approve.
 
+## AI model notice
+
+Part of what Tryz returns is written by another AI model, not by Claude in your chat and not by fixed code alone.
+
+- `check_action`: Tryz sends the proposed action and the rules that may apply to it to an AI model. The model judges which rules the action breaks and writes a short reason. Tryz combines that with its own exact checks (amounts, dates, hours) into the verdict.
+- `suggest`: Tryz sends the suggested sentence and your existing items to the same AI model, which says whether the suggestion repeats or contradicts one of them.
+
+The model is Claude, run by Anthropic. Tryz reaches it through the AI gateway of Lovable, the platform that hosts Tryz. `read_playbook`, `get_action_status` and `get_skill` return your own saved content and use no AI model.
+
 ## What's inside
 
 - `.mcp.json`: the Tryz connector, a remote MCP server at `https://tryz.ai/mcp` (OAuth sign-in to your Tryz account).
@@ -33,7 +42,7 @@ It connects Claude to the Tryz connector at `https://tryz.ai/mcp`: your Playbook
 
 ## Privacy Policy
 
-Tryz stores only what you put in your Playbook and the agent requests it checks (your history). An agent sees only the topics you shared with it on the consent screen, and you can change or revoke access at any time in Tryz. We don't sell your data and don't share it with third parties, except the AI provider that interprets rules and checks requests. You can export or delete all your data in Settings. Full policy: [tryz.ai/privacy](https://tryz.ai/privacy). Terms: [tryz.ai/terms](https://tryz.ai/terms).
+Tryz stores only what you put in your Playbook and the agent requests it checks (your history). An agent sees only the topics you shared with it on the consent screen, and you can change or revoke access at any time in Tryz. We don't sell your data and don't share it with third parties, except the AI provider that interprets rules and checks requests (Anthropic's Claude, through Lovable's AI gateway; see the AI model notice above). You can export or delete all your data in Settings. Full policy: [tryz.ai/privacy](https://tryz.ai/privacy). Terms: [tryz.ai/terms](https://tryz.ai/terms).
 
 ## Support
 
