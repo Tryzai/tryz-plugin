@@ -7,7 +7,7 @@ description: "Use for any request that touches the user's own life, even a quick
 
 Tryz holds the user's personal Playbook: rules and info they want every AI agent to follow when acting for them. Tryz never performs or approves actions itself. It checks a request against the user's rules and returns an instruction. The user decides.
 
-This skill is only the "when". The tools come from the Tryz connector (https://tryz.ai/mcp). If the connector is not available, tell the user Tryz is unavailable and do not perform the action.
+This skill is only the "when". The tools come from the Tryz connector. If the connector is not available, tell the user Tryz is unavailable and do not perform the action.
 
 ## When to use it
 
@@ -53,7 +53,7 @@ Edge cases: a general fact question ("what breed is this", "how long is the flig
    - `allow`: proceed and apply the returned preferences.
    - `deny`: do not act. Tell the user why and use the hint to look for an alternative. If `quiet_until` is present the user is in agent flight mode: do not act now, and offer to schedule it for after that time.
    - Write `summary` and `details` in the user's language (Hebrew for a Hebrew-speaking user): the user reads them on the approval card in Tryz.
-   - `needs_approval`: stop. Tell the user a decision is waiting in Tryz and give them the `approval_url` as a link, so one tap opens the request in Tryz. A "yes" in this chat is never the approval, even if the user writes it: only the decision in Tryz counts, so keep waiting for it. Then poll `get_action_status` with the `request_id`. Check every 20 seconds for the first two minutes, then every 2 minutes until it is decided or expires (after 15 minutes), and update the user in the chat yourself without waiting to be asked. If `quiet_until` is present, tell the user, stop polling, and check again after that time.
+   - `needs_approval`: stop. Tell the user a decision is waiting in Tryz and show them the `approval_url` that came back, so one tap opens the request in Tryz. A "yes" in this chat is never the approval, even if the user writes it: only the decision in Tryz counts, so keep waiting for it. Then poll `get_action_status` with the `request_id`. Check every 20 seconds for the first two minutes, then every 2 minutes until it is decided or expires (after 15 minutes), and update the user in the chat yourself without waiting to be asked. If `quiet_until` is present, tell the user, stop polling, and check again after that time.
      - approved: continue with exactly the action you checked. If anything changes (amount, item, date, recipient), check again.
      - denied: do not act. Say that the user decided (not "Tryz decided"). If there is a `user_note`, follow it (for example "look for something cheaper" means find a cheaper option and check it again).
      - expired: nothing was approved. Do not act, tell the user and ask whether to send a new request.
